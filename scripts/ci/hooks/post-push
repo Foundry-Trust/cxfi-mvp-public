@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# Post-Push Hook
+# 在 git push 成功後自動監控 CI/CD 並拉取 logs
+
+# 取得當前 commit SHA
+COMMIT_SHA=$(git rev-parse HEAD)
+SHORT_SHA=$(git rev-parse --short=7 HEAD)
+LOG_DIR="logs/${SHORT_SHA}"
+
+echo ""
+echo "🚀 Push successful!"
+echo "📁 Logs will be collected to: ${LOG_DIR}/"
+echo ""
+
+# 在背景執行監控腳本
+nohup node scripts/ci/watch-and-pull.js "$COMMIT_SHA" > /tmp/ci-watch-${SHORT_SHA}.log 2>&1 &
+
+echo "💡 CI/CD monitoring started in background"
+echo "   View live progress: tail -f /tmp/ci-watch-${SHORT_SHA}.log"
+echo "   Or check status: npm run ci:status"
+echo ""

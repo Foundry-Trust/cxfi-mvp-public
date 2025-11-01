@@ -1,0 +1,89 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+.nyc_output
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Production
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables (CRITICAL - 絕對不能 commit)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Vercel
+.vercel
+
+# Supabase
+.supabase/
+
+# Solana keypairs (CRITICAL - 包含私鑰)
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!jest.config.js
+!data/**/*.json
+treasury-keypair.json
+keypair.json
+*-keypair.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials and secrets
+credentials.json
+secrets.json
+service-account.json
+
+# Backup files
+*.bak
+*.backup
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs - selectively tracked (see logs/.gitignore for details)
+# We track: deployment.json, summary.md, e2e-test-results.json
+# We ignore: *.log files (too large, kept in CI artifacts)
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Script generated files (from scripts/solana/)
+last-minted-nft.txt
+burn-records.json
+test-nfts.json

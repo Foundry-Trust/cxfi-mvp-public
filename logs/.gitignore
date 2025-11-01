@@ -1,0 +1,25 @@
+# Deployment Logs Git Tracking Rules
+#
+# Strategy: Only track essential structured data
+# Full logs are kept in GitHub Actions artifacts
+
+# Ignore all log files (too large)
+**/*.log
+
+# Ignore all screenshots except error screenshots
+**/screenshots/*.png
+!**/screenshots/error-*.png
+
+# Keep these essential files
+!**/deployment.json
+!**/summary.md
+!**/e2e-test-results.json
+
+# Keep README
+!README.md
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Note: The 'latest' symlink is tracked in git for convenience

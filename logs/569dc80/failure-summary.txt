@@ -1,0 +1,14 @@
+CI/CD Failure Summary
+======================
+
+Commit: 569dc80
+Run ID: 18961072994
+Status: failure
+Workflow: Deploy to Vercel & E2E Test
+Time: 2025-10-31T02:47:07.714Z
+
+View full logs: /Users/ydwu/Projects/cxfi-mvp/logs/569dc80/github-actions-failure.log
+
+Quick commands:
+  gh run view 18961072994
+  gh run view 18961072994 --log-failed
